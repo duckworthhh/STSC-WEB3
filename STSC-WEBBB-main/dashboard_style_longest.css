@@ -1,0 +1,798 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Admin Dashboard - SciTech Portal</title>
+     
+     <!-- Google Fonts: Poppins -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+     
+     <!-- Font Awesome Icons -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+     
+     <!-- Admin Dashboard Stylesheet -->
+     <link rel="stylesheet" href="admin_dashboard_style.css">
+ </head>
+ <body>
+ 
+     <div class="dashboard-container">
+         <!-- Sidebar Navigation -->
+         <aside class="sidebar">
+             <div class="sidebar-header">
+                 <img src="SCITECH LOGO.png" alt="SciTech Logo" class="sidebar-logo">
+                 <h2>Admin Panel</h2>
+             </div>
+             <nav class="sidebar-nav">
+                 <a href="#" class="nav-item" data-target="dashboard-view" data-permission="can_manage_officers">
+                     <i class="fa-solid fa-table-columns"></i><span>Dashboard</span>
+                 </a>
+                 <a href="#" class="nav-item" data-target="user-management-view" data-permission="can_manage_users">
+                     <i class="fa-solid fa-users"></i><span>User Management</span>
+                 </a>
+                 <a href="#" class="nav-item" data-target="fee-management-view" data-permission="can_manage_fees">
+                     <i class="fa-solid fa-money-bill-wave"></i><span>Fee Management</span>
+                 </a>
+                 <a href="#" class="nav-item" data-target="announcements-view" data-permission="can_manage_announcements">
+                     <i class="fa-solid fa-bullhorn"></i><span>Announcements</span>
+                 </a>
+                 <a href="#" class="nav-item" data-target="reports-view" data-permission="can_view_reports"> <!-- data-target is kept as reports-view -->
+                     <i class="fa-solid fa-address-book"></i><span>Student Masterlist</span>
+                 </a>
+                 <a href="#" class="nav-item" data-target="manage-roles-view" data-permission="can_manage_roles">
+                     <i class="fa-solid fa-user-shield"></i><span>Manage Roles</span>
+                 </a>
+                  <a href="#" class="nav-item" data-target="settings-view" data-permission="can_manage_settings">
+                     <i class="fa-solid fa-gear"></i><span>System Settings</span>
+                 </a>
+                 <a href="#" id="admin-logout-btn" class="nav-item logout">
+                     <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+                 </a>
+             </nav>
+         </aside>
+ 
+         <!-- Main Content -->
+         <main class="main-content">
+             <header class="main-header">
+                 <h1 id="main-content-title">Dashboard</h1>
+                 <div class="user-info">
+                     <span>Welcome, Admin!</span>
+                     <img src="STUDENT COUNCIL LOGO.png" alt="User Avatar" class="user-avatar">
+                 </div>
+             </header>
+ 
+             <!-- View for Dashboard -->
+             <div id="dashboard-view" class="content-view">
+                 <!-- Read-only view for non-admins -->
+                 <div id="dashboard-readonly-view" style="display: none;">
+                     <header class="content-banner">
+                         <h1 class="banner-title">SCHOOL OF SCIENCE AND TECHNOLOGY</h1>
+                     </header>
+                     <section class="officer-list-container" id="admin-main-officers-grid"></section>
+                     <h2 class="section-title junior-officer-title">Junior Officers</h2>
+                     <section class="officer-list-container" id="admin-junior-officers-grid"></section>
+                 </div>
+ 
+                 <!-- Editor view for admins -->
+                 <div id="dashboard-editor-view" style="display: none;">
+                     <h2 class="section-title">Officer Management</h2>
+                     <div class="card">
+                         <h3>Edit Officer Information</h3>
+                         <p>Update the names and photo URLs for the leadership page.</p>
+                         <form id="officer-form">
+                             <div id="officer-editor" class="officer-editor-grid">
+                                 <!-- Officer fields will be dynamically inserted here -->
+                             </div>
+                             <button type="submit" class="btn-save-officers">Save All Changes</button>
+                         </form>
+                     </div>
+                 </div>
+             </div>
+ 
+             <!-- View for User Management -->
+             <div id="user-management-view" class="content-view">
+                 <div class="section-header">
+                     <h2 class="section-title">User Management</h2>
+                     <div class="header-actions">
+                         <button id="create-user-btn" class="btn-refresh" style="background-color: #dcfce7; color: #166534; border-color: #86efac;">
+                             <i class="fa-solid fa-plus"></i>
+                             <span>Create User</span>
+                         </button>
+                         <button id="refresh-users-btn" class="btn-refresh">
+                             <i class="fa-solid fa-arrows-rotate"></i>
+                             <span>Refresh</span>
+                         </button>
+                     </div>
+                 </div>
+                 <div class="search-container">
+                     <i class="fa-solid fa-magnifying-glass"></i>
+                     <input type="search" id="user-search-input" placeholder="Search by name, email, student no., program, or level...">
+                 </div>
+                 <div class="table-container">
+                     <table class="user-table">
+                         <thead>
+                             <tr>
+                                 <th>Last Name</th>
+                                 <th>First Name</th>
+                                 <th>Middle Name</th>
+                                 <th>Email Address</th>
+                                 <th>Student Number</th>
+                                 <th>Program</th>
+                                 <th>Level</th>
+                                 <th>Section</th>
+                                 <th>Gender</th>
+                                 <th>Date of Birth</th>
+                                 <th>Status</th>
+                                 <th>Role</th>
+                                 <th>Actions</th>
+                             </tr>
+                         </thead>
+                         <tbody id="user-table-body">
+                             <!-- User rows will be dynamically inserted here -->
+                         </tbody>
+                     </table>
+                     <div id="pagination-controls" class="pagination-container"></div>
+                 </div>
+             </div>
+ 
+             <!-- View for Role Management -->
+             <div id="manage-roles-view" class="content-view">
+                 <div class="section-header">
+                     <h2 class="section-title">Manage Roles</h2>
+                     <div class="header-actions">
+                         <button id="add-role-btn" class="btn-refresh" style="background-color: #dcfce7; color: #166534; border-color: #86efac;">
+                             <i class="fa-solid fa-plus"></i>
+                             <span>Add New Role</span>
+                         </button>
+                     </div>
+                 </div>
+                 <div id="roles-list-container">
+                     <!-- Roles will be dynamically loaded here -->
+                 </div>
+             </div>
+ 
+             <!-- Placeholder Views for other sections -->
+             <div id="fee-management-view" class="content-view">
+                 <div class="stats-grid" id="fee-summary-cards">
+                     <!-- Summary cards will be loaded here -->
+                 </div>
+                 <div class="section-header">
+                     <h2 class="section-title">Student Fee Status</h2>
+                     <div class="header-actions">
+                         <button id="export-fees-btn" class="btn-refresh" style="background-color: #e0f2fe; color: #0284c7; border-color: #7dd3fc;">
+                             <i class="fa-solid fa-file-excel"></i>
+                             <span>Export to Excel</span>
+                         </button>
+                         <button id="refresh-fees-btn" class="btn-refresh">
+                             <i class="fa-solid fa-arrows-rotate"></i>
+                             <span>Refresh</span>
+                         </button>
+                     </div>
+                 </div>
+                 <div class="search-container">
+                     <i class="fa-solid fa-magnifying-glass"></i>
+                     <input type="search" id="fee-search-input" placeholder="Search by name, email, or student no...">
+                 </div>
+                 <div class="table-container">
+                     <table class="user-table">
+                         <thead>
+                             <tr>
+                                 <th>Student Name</th>
+                                 <th>Student No.</th>
+                                 <th>Course</th>
+                                 <th>Year Level</th>
+                                 <th>1st Sem Status</th>
+                                 <th>2nd Sem Status</th>
+                                 <th>Summer Sem Status</th>
+                                 <th>Actions</th>
+                             </tr>
+                         </thead>
+                         <tbody id="fee-table-body">
+                             <!-- Student fee rows will be dynamically inserted here -->
+                         </tbody>
+                     </table>
+                     <div id="fee-pagination-controls" class="pagination-container"></div>
+                 </div>
+             </div>
+ 
+             <div id="announcements-view" class="content-view">
+                 <div class="section-header">
+                     <h2 class="section-title">Manage Announcements</h2>
+                     <div class="header-actions">
+                         <button id="create-announcement-btn" class="btn-refresh" style="background-color: #dcfce7; color: #166534; border-color: #86efac;">
+                             <i class="fa-solid fa-plus"></i>
+                             <span>Create Announcement</span>
+                         </button>
+                     </div>
+                 </div>
+                 <div class="search-container">
+                     <i class="fa-solid fa-magnifying-glass"></i>
+                     <input type="search" id="announcement-search-input" placeholder="Search by title or content...">
+                 </div>
+                 <div id="announcements-list" class="announcements-grid">
+                     <!-- Announcements will be loaded here -->
+                 </div>
+             </div>
+ 
+             <div id="reports-view" class="content-view">
+                 <div class="section-header">
+                     <h2 class="section-title">Student Masterlist</h2>
+                     <div class="header-actions">
+                         <button id="export-masterlist-btn" class="btn-refresh" style="background-color: #e0f2fe; color: #0284c7; border-color: #7dd3fc;">
+                             <i class="fa-solid fa-file-excel"></i>
+                             <span>Export to Excel</span>
+                         </button>
+                     </div>
+                 </div>
+                 <div class="search-container">
+                     <i class="fa-solid fa-magnifying-glass"></i>
+                     <input type="search" id="masterlist-search-input" placeholder="Search by name, email, student no., program, or level...">
+                 </div>
+                 <div class="table-container">
+                     <table class="user-table">
+                         <thead>
+                             <tr>
+                                 <th>Last Name</th>
+                                 <th>First Name</th>
+                                 <th>Middle Name</th>
+                                 <th>Email Address</th>
+                                 <th>Student Number</th>
+                                 <th>Program</th>
+                                 <th>Level</th>
+                                 <th>Section</th>
+                                 <th>Gender</th>
+                                 <th>Date of Birth</th>
+                             </tr>
+                         </thead>
+                         <tbody id="masterlist-table-body">
+                             <!-- Student rows will be dynamically inserted here -->
+                         </tbody>
+                     </table>
+                     <div id="masterlist-pagination-controls" class="pagination-container"></div>
+                 </div>
+             </div>
+ 
+             <div id="settings-view" class="content-view">
+                 <h2 class="section-title">System Settings</h2>
+                 <div class="card">
+                     <h3>Fee Configuration</h3>
+                     <p>Set the global student council fee and the current academic year. These values affect calculations in the Fee Management dashboard.</p>
+                     <form id="fee-settings-form">
+                         <div class="form-group">
+                             <label for="setting-student-fee">Student Council Fee (₱)</label>
+                             <input type="number" id="setting-student-fee" name="studentCouncilFee" step="0.01" min="0" required>
+                         </div>
+                         <div class="form-group">
+                             <label for="setting-academic-year">Current Academic Year</label>
+                             <input type="text" id="setting-academic-year" name="currentAcademicYear" placeholder="e.g., 2023-2024">
+                         </div>
+                         <button type="submit" class="btn-save-officers">Save Settings</button>
+                     </form>
+                 </div>
+             </div>
+ 
+         </main>
+     </div>
+ 
+     <!-- Edit User Modal -->
+     <div id="edit-user-modal" class="modal-container">
+         <div class="modal-content" style="max-width: 650px;">
+             <button class="modal-close-btn" id="modal-close-x">&times;</button>
+             <div class="modal-header-text">
+                 <h2>Edit User Information</h2>
+                 <p>Update the details for the selected user.</p>
+             </div>
+             <form id="edit-user-form">
+                 <div class="modal-form-body">
+                     <input type="hidden" id="edit-user-email" name="email">
+                     <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                         <div class="form-group">
+                             <label for="edit-lastname">Last Name</label>
+                             <input type="text" id="edit-lastname" name="lastname" required>
+                         </div>
+                         <div class="form-group">
+                             <label for="edit-firstname">First Name</label>
+                             <input type="text" id="edit-firstname" name="firstname" required>
+                         </div>
+                         <div class="form-group">
+                             <label for="edit-middlename">Middle Name</label>
+                             <input type="text" id="edit-middlename" name="middlename">
+                         </div>
+                     </div>
+                     <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 15px;">
+                         <div class="form-group">
+                             <label for="edit-studentnumber">Student Number</label>
+                             <input type="text" id="edit-studentnumber" name="studentnumber" required>
+                         </div>
+                         <div class="form-group">
+                             <label for="display-email">Email Address</label>
+                             <input type="email" id="display-email" readonly>
+                         </div>
+                     </div>
+                     <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                         <div class="form-group">
+                             <label for="edit-course">Program</label>
+                             <select id="edit-course" name="course" required></select>
+                         </div>
+                         <div class="form-group">
+                             <label for="edit-yearlevel">Level</label>
+                             <select id="edit-yearlevel" name="yearlevel" required></select>
+                         </div>
+                         <div class="form-group">
+                             <label for="edit-section">Section</label>
+                             <input type="text" id="edit-section" name="section" required>
+                         </div>
+                     </div>
+                     <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 15px;">
+                         <div class="form-group">
+                             <label for="edit-gender">Gender</label>
+                             <select id="edit-gender" name="gender" required>
+                                 <option value="male">Male</option>
+                                 <option value="female">Female</option>
+                                 <option value="other">Other</option>
+                                 <option value="prefer_not_to_say">Prefer not to say</option>
+                             </select>
+                         </div>
+                         <div class="form-group">
+                             <label for="edit-dob">Date of Birth</label>
+                             <input type="date" id="edit-dob" name="dob" required>
+                         </div>
+                     </div>
+                     <div class="form-group full-width">
+                         <label for="edit-role">Role</label>
+                         <select id="edit-role" name="role" required></select>
+                     </div>
+                     <div class="modal-section-group" style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                         <h3 class="section-sub-title" style="border: none; margin-bottom: 0;">Change Password (Optional)</h3>
+                         <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 15px;">
+                             <div class="form-group">
+                                 <label for="edit-password">New Password</label>
+                                 <div class="password-wrapper">
+                                     <input type="password" id="edit-password" name="password" minlength="8">
+                                     <i class="fa-solid fa-eye-slash password-toggle"></i>
+                                 </div>
+                                 <small class="input-hint">Leave blank to keep current password.</small>
+                             </div>
+                             <div class="form-group">
+                                 <label for="edit-confirm-password">Confirm New Password</label>
+                                 <div class="password-wrapper">
+                                     <input type="password" id="edit-confirm-password" name="confirm-password">
+                                     <i class="fa-solid fa-eye-slash password-toggle"></i>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+                 <div class="form-actions">
+                     <button type="button" id="cancel-edit-button" class="action-btn cancel">Cancel</button>
+                     <button type="submit" class="btn-save-officers">Save Changes</button>
+                 </div>
+             </form>
+         </div>
+     </div>
+ 
+     <!-- Create User Modal -->
+     <div id="create-user-modal" class="modal-container">
+         <div class="modal-content" style="max-width: 650px;">
+             <button class="modal-close-btn">&times;</button>
+             <div class="modal-header-text">
+                 <h2>Create New User</h2>
+                 <p>Fill out the form below to add a new user to the system.</p>
+             </div>
+             <form id="create-user-form">
+                 <div class="modal-form-body">
+                     <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                         <div class="form-group">
+                             <label for="create-lastname">Last Name</label>
+                             <input type="text" id="create-lastname" name="lastname" required>
+                         </div>
+                         <div class="form-group">
+                             <label for="create-firstname">First Name</label>
+                             <input type="text" id="create-firstname" name="firstname" required>
+                         </div>
+                         <div class="form-group">
+                             <label for="create-middlename">Middle Name</label>
+                             <input type="text" id="create-middlename" name="middlename">
+                         </div>
+                     </div>
+                     <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 15px;">
+                         <div class="form-group">
+                             <label for="create-studentnumber">Student Number</label>
+                             <input type="text" id="create-studentnumber" name="studentnumber" required>
+                         </div>
+                         <div class="form-group">
+                             <label for="create-email">Email Address</label>
+                             <input type="email" id="create-email" name="email" required>
+                         </div>
+                     </div>
+                      <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                         <div class="form-group">
+                             <label for="create-course">Program</label>
+                             <select id="create-course" name="course" required></select>
+                         </div>
+                         <div class="form-group">
+                             <label for="create-yearlevel">Level</label>
+                             <select id="create-yearlevel" name="yearlevel" required></select>
+                         </div>
+                         <div class="form-group">
+                             <label for="create-section">Section</label>
+                             <input type="text" id="create-section" name="section" required>
+                         </div>
+                     </div>
+                     <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 15px;">
+                         <div class="form-group">
+                             <label for="create-gender">Gender</label>
+                             <select id="create-gender" name="gender" required>
+                                 <option value="" disabled selected>Select Gender</option>
+                                 <option value="male">Male</option>
+                                 <option value="female">Female</option>
+                                 <option value="other">Other</option>
+                                 <option value="prefer_not_to_say">Prefer not to say</option>
+                             </select>
+                         </div>
+                         <div class="form-group">
+                             <label for="create-dob">Date of Birth</label>
+                             <input type="date" id="create-dob" name="dob" required>
+                         </div>
+                     </div>
+                     <div class="form-group full-width">
+                         <label for="create-role">Role</label>
+                         <select id="create-role" name="role" required></select>
+                     </div>
+                     <div class="modal-section-group" style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                         <h3 class="section-sub-title" style="border: none; margin-bottom: 0;">Set Password</h3>
+                         <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 15px;">
+                             <div class="form-group">
+                                 <label for="create-password">Password</label>
+                                 <div class="password-wrapper">
+                                     <input type="password" id="create-password" name="password" required minlength="8">
+                                     <i class="fa-solid fa-eye-slash password-toggle"></i>
+                                 </div>
+                                 <small class="input-hint">Minimum 8 characters.</small>
+                             </div>
+                             <div class="form-group">
+                                 <label for="create-confirm-password">Confirm Password</label>
+                                 <div class="password-wrapper">
+                                     <input type="password" id="create-confirm-password" name="confirm-password" required>
+                                     <i class="fa-solid fa-eye-slash password-toggle"></i>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+                 <div class="form-actions">
+                     <button type="button" class="action-btn cancel">Cancel</button>
+                     <button type="submit" class="btn-save-officers">Create User</button>
+                 </div>
+             </form>
+         </div>
+     </div>
+ 
+     <!-- Add/Edit Role Modal -->
+     <div id="role-editor-modal" class="modal-container">
+         <div class="modal-content">
+             <button class="modal-close-btn" id="role-editor-close-x">&times;</button>
+             <h2 id="role-modal-title">Add New Role</h2>
+             <form id="role-editor-form">
+                 <input type="hidden" id="edit-role-key" name="roleKey">
+                 <div class="form-group">
+                     <label for="role-name">Role Name</label>
+                     <input type="text" id="role-name" name="roleName" required>
+                 </div>
+                 <div class="form-group">
+                     <label for="role-description">Description</label>
+                     <input type="text" id="role-description" name="description" placeholder="e.g., Manages student fees">
+                 </div>
+                 <div class="form-group">
+                     <label>Permissions</label>
+                     <div id="permissions-checklist" class="permissions-grid">
+                         <!-- Checkboxes will be loaded here -->
+                     </div>
+                 </div>
+                 <button type="submit" class="btn-save-officers">Save Role</button>
+             </form>
+         </div>
+     </div>
+ 
+     <!-- Add Payment Modal -->
+     <div id="fee-details-modal" class="modal-container">
+         <div class="modal-content" style="max-width: 650px;">
+             <button class="modal-close-btn">&times;</button>
+             <div class="modal-header-text">
+                 <div class="modal-header-icon" style="background-color: #2ECC71;"><i class="fa-solid fa-money-bill-wave"></i></div>
+                 <h2 id="fee-details-modal-title">Add to Masterlist</h2>
+                 <p>Selected student: <strong id="payment-student-name-header"></strong> (<span id="payment-student-id-header" style="color: var(--primary-color);"></span>)</p>
+             </div>
+             <form id="fee-details-form">
+                 <input type="hidden" id="payment-student-email" name="email">
+                 <input type="hidden" id="payment-academic-year" name="academicYear">
+                 
+                 <div class="modal-section-group">
+                     <div id="payment-input-section">
+                         <h3 class="section-sub-title">Add Payment Details</h3>
+                         <div class="form-grid payment-form-grid">
+                             <div class="form-group">
+                                 <label for="payment-semester">Semester</label>
+                                 <select id="payment-semester" name="semester" required>
+                                     <option value="1st Semester">1st Semester</option>
+                                     <option value="2nd Semester" selected>2nd Semester</option>
+                                     <option value="Summer">Summer</option>
+                                 </select>
+                             </div>
+                              <div class="form-group">
+                                 <label for="payment-receipt-number">Receipt Number (6 digits)</label>
+                                 <input type="text" id="payment-receipt-number" name="receiptNumber" required maxlength="6" pattern="\d{6}">
+                             </div>
+                             <div class="form-group">
+                                 <label>Entry Date</label>
+                                 <input type="date" id="payment-entry-date" name="entryDate" required>
+                             </div>
+                             <div class="form-group">
+                                 <label for="payment-amount">Payment Amount</label>
+                                 <input type="number" id="payment-amount" name="amount" step="0.01" min="0.01" required>
+                             </div>
+                         </div>
+ 
+                         <div class="form-group full-width">
+                             <label for="payment-notes">Notes (Optional)</label>
+                             <textarea id="payment-notes" name="notes" rows="3"></textarea>
+                         </div>
+ 
+                     </div>
+ 
+                     <!-- Payment History Section -->
+                     <div class="payment-history-container">
+                         <h3 class="section-sub-title">Payment History</h3>
+                         <div class="table-container-modal">
+                             <table class="user-table">
+                                 <thead>
+                                     <tr>
+                                         <th>Date</th>
+                                         <th>Amount</th>
+                                         <th>Receipt #</th>
+                                         <th>Semester</th>
+                                         <th>Actions</th>
+                                         <th>Notes</th>
+                                     </tr>
+                                 </thead>
+                                 <tbody id="payment-history-body">
+                                     <!-- History rows will be loaded here -->
+                                 </tbody>
+                             </table>
+                         </div>
+                     </div>
+                 </div>
+ 
+                 <div class="form-actions" id="payment-action-buttons">
+                     <button type="button" class="action-btn cancel">Cancel</button>
+                     <button type="submit" name="status" value="Unpaid" class="btn-save-officers" style="background-color: #ef4444;" id="mark-as-unpaid-btn">Mark as Unpaid</button>
+                     <button type="submit" name="status" value="Paid" class="btn-save-officers" style="background-color: #2ECC71;" id="mark-as-paid-btn">Mark as Paid</button>
+                 </div>
+             </form>
+         </div>
+     </div>
+ 
+     <!-- Edit Payment Modal -->
+     <div id="edit-payment-modal" class="modal-container">
+         <div class="modal-content" style="max-width: 550px;">
+             <button class="modal-close-btn">&times;</button>
+             <div class="modal-header-text">
+                 <div class="modal-header-icon" style="background-color: #3b82f6;"><i class="fa-solid fa-pencil"></i></div>
+                 <h2 id="edit-payment-modal-title">Edit Payment Record</h2>
+                 <p>Editing payment for: <strong id="edit-payment-student-name-header"></strong></p>
+             </div>
+             <form id="edit-payment-form">
+                 <input type="hidden" id="edit-payment-student-email" name="email">
+                 <input type="hidden" id="edit-payment-original-receipt" name="originalReceiptNumber">
+                 
+                 <div class="form-grid payment-form-grid">
+                     <div class="form-group">
+                         <label for="edit-payment-semester">Semester</label>
+                         <select id="edit-payment-semester" name="semester" required>
+                             <option value="1st Semester">1st Semester</option>
+                             <option value="2nd Semester">2nd Semester</option>
+                             <option value="Summer">Summer</option>
+                         </select>
+                     </div>
+                      <div class="form-group">
+                         <label for="edit-payment-receipt-number">Receipt Number</label>
+                         <input type="text" id="edit-payment-receipt-number" name="receiptNumber" readonly>
+                     </div>
+                     <div class="form-group">
+                         <label>Entry Date</label>
+                         <input type="date" id="edit-payment-entry-date" name="entryDate" required>
+                     </div>
+                     <div class="form-group">
+                         <label for="edit-payment-amount">Payment Amount</label>
+                         <input type="number" id="edit-payment-amount" name="amount" step="0.01" min="0.01" required>
+                     </div>
+                 </div>
+ 
+                 <div class="form-group full-width">
+                     <label for="edit-payment-notes">Notes (Optional)</label>
+                     <textarea id="edit-payment-notes" name="notes" rows="3"></textarea>
+                 </div>
+ 
+                 <div class="form-actions">
+                     <button type="button" class="action-btn cancel">Cancel</button>
+                     <button type="submit" class="btn-save-officers">Save Changes</button>
+                 </div>
+             </form>
+         </div>
+     </div>
+ 
+     <!-- Create/Edit Announcement Modal -->
+     <div id="announcement-modal" class="modal-container">
+         <div class="modal-content" style="max-width: 900px;">
+             <button class="modal-close-btn">&times;</button>
+             <div class="modal-header-text">
+                 <div class="modal-header-icon" style="background-color: #16a34a;"><i class="fa-solid fa-bullhorn"></i></div>
+                 <h2 id="announcement-modal-title">Create Announcement</h2>
+                 <p id="announcement-modal-subtitle">Compose a new announcement to be displayed to all users.</p>
+             </div>
+             <form id="announcement-form">
+                 <div class="modal-form-body">
+                     <input type="hidden" id="announcement-id" name="id">
+                     <div class="modal-section-group">
+                         <div class="form-group">
+                             <label for="announcement-type">Announcement Type</label>
+                             <select id="announcement-type" name="eventType">
+                                 <option value="general">General Announcement</option>
+                                 <option value="event">Event Announcement</option>
+                             </select>
+                         </div>
+                         <div id="event-details-container">
+                             <h4>Event Details</h4>
+                             <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 15px;">
+                                 <div class="form-group">
+                                     <label for="event-date">Event Date</label>
+                                     <input type="date" id="event-date" name="eventDate">
+                                 </div>
+                                 <div class="form-group">
+                                     <label for="event-time">Event Time</label>
+                                     <input type="time" id="event-time" name="eventTime">
+                                 </div>
+                             </div>
+                             <div class="form-group">
+                                 <label for="event-venue">Event Venue / Location</label>
+                                 <input type="text" id="event-venue" name="eventVenue" placeholder="e.g., CEU-Manila, LAH-3A">
+                             </div>
+                         </div>
+                         <h3 class="section-sub-title">Announcement Details</h3>
+                         <div class="form-group">
+                             <label for="announcement-title">Title</label>
+                             <textarea id="announcement-title" name="title" required></textarea>
+                         </div>
+                         <div class="form-group">
+                             <label for="announcement-content">Content</label>
+                             <textarea id="announcement-content" name="content" rows="8" required></textarea>
+                         </div>
+                     </div>
+                     <div class="modal-section-group">
+                         <h3 class="section-sub-title">Attachments</h3>
+                         <div class="form-group">
+                             <label for="announcement-image">Images (Optional)</label>
+                             <div class="file-drop-area">
+                                 <i class="fa-solid fa-cloud-arrow-up"></i>
+                                 <p>Drag & drop images here, or click to select files</p>
+                                 <input type="file" id="announcement-image" name="images" accept="image/*" multiple>
+                             </div>
+                             <div id="announcement-image-preview-container" class="image-preview-grid">
+                                 <!-- Image previews will be generated here -->
+                             </div>
+                             <input type="hidden" id="existing-images" name="existingImages">
+                         </div>
+                     </div>
+                 </div>
+                 <div class="form-actions">
+                     <button type="button" class="action-btn cancel">Cancel</button>
+                     <button type="submit" class="btn-save-officers">Save Announcement</button>
+                 </div>
+             </form>
+         </div>
+     </div>
+ 
+     <!-- Image Viewer Modal -->
+     <div id="image-viewer-modal" class="modal-container" style="z-index: 2500;">
+         <div class="modal-content" id="image-viewer-content">
+             <button class="modal-close-btn">&times;</button>
+             <img id="full-image-view" src="" alt="Full size image">
+         </div>
+     </div>
+ 
+ 
+     <script>
+         document.addEventListener('DOMContentLoaded', () => {
+             const permissionsStr = sessionStorage.getItem('userPermissions');
+             const permissions = permissionsStr ? JSON.parse(permissionsStr) : {};
+ 
+             // --- Role-Based Access Control (RBAC) on Frontend ---
+             function applyPermissions() {
+                 let defaultViewItem = null;
+ 
+                 // First, hide all items the user doesn't have permission for
+                 document.querySelectorAll('[data-permission]').forEach(el => {
+                     const requiredPermission = el.dataset.permission;
+                     if (!permissions[requiredPermission]) {
+                         el.style.display = 'none';
+                     }
+                 });
+ 
+                 // Now, determine the default view to show.
+                 // For non-admins, if they can see the dashboard, make it the default.
+                 if (!permissions.can_manage_roles && permissions.can_manage_officers) {
+                     defaultViewItem = document.querySelector('.nav-item[data-target="dashboard-view"]');
+                 } else {
+                     // For admins (or others), find the very first visible nav item.
+                     defaultViewItem = document.querySelector('.nav-item:not([style*="display: none"])');
+                 }
+ 
+                 // Simulate a click on the default item to load its content and set it as active.
+                 if (defaultViewItem) {
+                     defaultViewItem.click();
+                 }
+             }
+             applyPermissions();
+ 
+             const adminLogoutBtn = document.getElementById('admin-logout-btn');
+             if (adminLogoutBtn) {
+                 adminLogoutBtn.addEventListener('click', async (e) => {
+                     e.preventDefault();
+                     const userEmail = sessionStorage.getItem('userEmail');
+                     if (userEmail) {
+                         try {
+                             await fetch('/api/logout', {
+                                 method: 'POST',
+                                 headers: { 'Content-Type': 'application/json' },
+                                 body: JSON.stringify({ email: userEmail })
+                             });
+                         } catch (error) {
+                             console.error('Logout API call failed, proceeding with client-side logout.', error);
+                         }
+                     }
+                     sessionStorage.clear();
+                     window.location.href = 'index.html';
+                 });
+             }
+ 
+             // --- SPA-like Navigation ---
+             const navItems = document.querySelectorAll('.sidebar-nav .nav-item');
+             const contentViews = document.querySelectorAll('.content-view');
+             const mainContentTitle = document.getElementById('main-content-title');
+ 
+             // --- User Management Elements ---
+             const editModal = document.getElementById('edit-user-modal');
+             const editForm = document.getElementById('edit-user-form');
+             const modalCloseX = document.getElementById('modal-close-x');
+             const cancelEditButton = document.getElementById('cancel-edit-button');
+             const userTableBody = document.getElementById('user-table-body');
+             const searchInput = document.getElementById('user-search-input');
+             const paginationControls = document.getElementById('pagination-controls');
+             const refreshUsersBtn = document.getElementById('refresh-users-btn');
+ 
+             // --- Create User Elements ---
+             const createUserBtn = document.getElementById('create-user-btn');
+             const createUserModal = document.getElementById('create-user-modal');
+             const createUserForm = document.getElementById('create-user-form');
+ 
+             // --- Announcement Elements ---
+             const announcementsView = document.getElementById('announcements-view');
+             const createAnnouncementBtn = document.getElementById('create-announcement-btn');
+             const announcementModal = document.getElementById('announcement-modal');
+             const announcementForm = document.getElementById('announcement-form');
+             const announcementsList = document.getElementById('announcements-list');
+             const announcementModalTitle = document.getElementById('announcement-modal-title');
+             const announcementModalSubtitle = document.getElementById('announcement-modal-subtitle');
+             const announcementImageInput = document.getElementById('announcement-image');
+             const announcementImagePreviewContainer = document.getElementById('announcement-image-preview-container');
+             const existingImagesInput = document.getElementById('existing-images');
+ 
+             const announcementSearchInput = document.getElementById('announcement-search-input');
+             const announcementTypeSelect = document.getElementById('announcement-type');
+             const eventDetailsContainer = document.getElementById('event-details-container');
+             const masterlistTableBody = document.getElementById('masterlist-table-body');
+             const masterlistSearchInput = document.getElementById('masterlist-search-input');
+             const masterlistPaginationControls = document.getElementById('masterlist-pagination-controls');
+             const exp

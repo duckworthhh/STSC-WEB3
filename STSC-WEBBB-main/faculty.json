@@ -1,0 +1,21 @@
+{
+  "members": [
+    {
+      "id": 1,
+      "name": "sample",
+      "position": "sample",
+      "email": "",
+      "department": "test",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 2,
+      "name": "test",
+      "position": "test",
+      "email": "",
+      "department": "test",
+      "photo": "SCITECH LOGO.png"
+    }
+  ],
+  "nextId": 3
+}

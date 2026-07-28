@@ -1,0 +1,125 @@
+{
+  "members": [
+    {
+      "id": 3,
+      "name": "JAMES HENRY P. BACULO",
+      "position": "SECRETARY",
+      "email": "",
+      "course": "BS in Psychology",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 12,
+      "name": "DR. JULIETA Z. DUNGCA",
+      "position": "SCHOOL DEAN",
+      "email": "",
+      "course": "",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 13,
+      "name": "MRS. KRISTINA SALAZAR-PASCUA",
+      "position": "ADVISER",
+      "email": "",
+      "course": "",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 1,
+      "name": "KRISTINE MAE D. ABILA",
+      "position": "PRESIDENT",
+      "email": "",
+      "course": "BS in Computer Science",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 2,
+      "name": "ALTHEA KATE M. BULAWAN",
+      "position": "VICE PRESIDENT",
+      "email": "",
+      "course": "BS in Information Technology",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 4,
+      "name": "EMILLE RANA G. APITANA",
+      "position": "TREASURER",
+      "email": "",
+      "course": "BS in Cosmetic Science",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 16,
+      "name": "JVP EXTERNAL",
+      "position": "JVP EXTERNAL",
+      "email": "",
+      "course": "",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 5,
+      "name": "JOHN CRISTOPHER M. MEDINACELI",
+      "position": "AUDITOR",
+      "email": "",
+      "course": "BS in Biology",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 6,
+      "name": "ALDRENSON MERRICK L. LIBOT",
+      "position": "P.R.O.",
+      "email": "",
+      "course": "BS in Information Technology",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 7,
+      "name": "JOHN DANNIELLE L.SANTOS",
+      "position": "JUNIOR VICE PRESIDENT",
+      "email": "",
+      "course": "BS in Computer Science",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 8,
+      "name": "SOPHIA CORRINE B. UY",
+      "position": "JUNIOR SECRETARY",
+      "email": "",
+      "course": "BS in Psychology",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 9,
+      "name": "JEAH P. BAYODOC",
+      "position": "JUNIOR TREASURER",
+      "email": "",
+      "course": "BS in Cosmetic Science",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 10,
+      "name": "MYNAH P. DOROJA",
+      "position": "JUNIOR AUDITOR",
+      "email": "",
+      "course": "BS in Biology",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 15,
+      "name": "JVP INTERNAL",
+      "position": "JVP INTERNAL",
+      "email": "",
+      "course": "",
+      "photo": "SCITECH LOGO.png"
+    },
+    {
+      "id": 11,
+      "name": "THOMAS JUSTIN M. INGAL",
+      "position": "JUNIOR P.R.O.",
+      "email": "",
+      "course": "BS in Information Technology",
+      "photo": "SCITECH LOGO.png"
+    }
+  ],
+  "nextId": 17
+}

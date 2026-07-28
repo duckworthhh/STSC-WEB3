@@ -1,0 +1,21 @@
+ /* --- CSS Variables for Admin Theming --- */
+ :root {
+     --primary-color: #D97706;   /* Dark Orange */
+     --secondary-color: #F59E0B; /* Medium Orange */
+     --accent-color: #FBBF24;    /* Light Orange */
+     --bg-color: #F5F7FA;
+     --card-bg-color: #FFFFFF;
+     --text-color: #1F2937;
+     --subtle-text-color: #6B7280;
+     --border-color: #E5E7EB;
+     --sidebar-bg: #111827; /* Darker sidebar */
+     --sidebar-text: #F3F4F6;
+     --sidebar-text-hover: #FFFFFF;
+     --font-family: 'Poppins', sans-serif;
+     --card-shadow: 0 4px 15px -5px rgba(0, 0, 0, 0.07);
+     --transition-speed: 0.3s;
+ }
+ 
+ /* --- Base & Reset Styles --- */
+ *, *::before, *::after {
+     box-sizing: border-box;

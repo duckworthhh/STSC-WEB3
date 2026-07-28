@@ -1,0 +1,96 @@
+{
+  "notifications": [
+    {
+      "id": 1,
+      "type": "announcement",
+      "title": "New Announcement: sample",
+      "message": "sample",
+      "createdAt": "2026-07-27T06:16:43.584Z",
+      "readBy": [
+        "medinaceli2519054@mnl.ceu.edu.ph"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "event",
+      "title": "New Event: sample",
+      "message": "sample",
+      "createdAt": "2026-07-27T06:18:40.728Z",
+      "readBy": [
+        "medinaceli2519054@mnl.ceu.edu.ph"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "announcement",
+      "title": "New Announcement: sample",
+      "message": "sample",
+      "createdAt": "2026-07-27T06:25:30.181Z",
+      "link": "#announcements-view",
+      "readBy": [
+        "medinaceli2519054@mnl.ceu.edu.ph"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "event",
+      "title": "New Event: dasd",
+      "message": "asda",
+      "createdAt": "2026-07-27T06:40:43.415Z",
+      "link": "#events-view",
+      "readBy": [
+        "medinaceli2519054@mnl.ceu.edu.ph",
+        "zeanmarcial2@gmail.com"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "announcement",
+      "title": "New Announcement: sample",
+      "message": "sample",
+      "createdAt": "2026-07-27T06:53:34.242Z",
+      "link": "#announcements-view",
+      "readBy": [
+        "medinaceli2519054@mnl.ceu.edu.ph",
+        "zeanmarcial2@gmail.com"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "announcement",
+      "title": "New Announcement: asf",
+      "message": "afeasf",
+      "createdAt": "2026-07-28T04:23:37.213Z",
+      "link": "#announcements-view",
+      "readBy": []
+    },
+    {
+      "id": 7,
+      "type": "event",
+      "title": "New Event: afsddddd",
+      "message": "aefa",
+      "createdAt": "2026-07-28T04:24:28.639Z",
+      "link": "#events-view",
+      "readBy": [
+        "zeanmarcial2@gmail.com"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "payment_approved",
+      "title": "Payment Approved",
+      "message": "Your payment of ₱500 for the Summer has been approved.",
+      "createdAt": "2026-07-28T04:26:30.742Z",
+      "readBy": []
+    },
+    {
+      "id": 9,
+      "type": "payment_approved",
+      "title": "Payment Approved",
+      "message": "Your payment of ₱500 for the 2nd Semester has been approved.",
+      "createdAt": "2026-07-28T04:26:39.164Z",
+      "readBy": []
+    }
+  ],
+  "nextId": 10
+}

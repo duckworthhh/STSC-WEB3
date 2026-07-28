@@ -1,0 +1,1626 @@
+/* --- CSS Variables for Admin Theming --- */
+:root {
+    --primary-color: #F59E0B;   /* Dark Blue */
+    --secondary-color: #00133c; /* Medium Blue */
+    --accent-color: #60a5fa;    /* Light Blue */
+    --bg-color: #F5F7FA;
+    --card-bg-color: #FFFFFF;
+    --text-color: #000000;
+    --subtle-text-color: #806b79;
+    --border-color: #E5E7EB;
+    --sidebar-bg: #00133c; /* Blue Gradient */
+    --sidebar-text: #F3F4F6;
+    --sidebar-text-hover: #FFFFFF;
+    --font-family: 'Poppins', sans-serif;
+    --card-shadow: 0 4px 15px -5px rgba(0, 0, 0, 0.07);
+    --transition-speed: 0.3s;
+}
+
+html, body {
+    overflow-x: hidden; /* Prevent horizontal scroll on the body */
+    width: 100%;
+}
+
+
+/* --- Base & Reset Styles --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- Main Portal Layout --- */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 260px;
+    color: var(--sidebar-text);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 1000;
+    transition: transform var(--transition-speed) ease;
+    background: var(--sidebar-bg);
+    padding: 0 20px 20px 20px;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0 30px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); margin: 0 0px;
+}
+
+.sidebar-logo {
+    width: 40px;
+    height: 40px;
+}
+
+.sidebar-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.sidebar-nav {
+    flex-grow: 1;
+    margin-top: 30px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: var(--sidebar-text-hover);
+}
+
+.nav-item.active {
+    background-color: rgba(255, 255, 255, 0.95);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+}
+
+.logout:hover {
+    background-color: #ef4444; /* Red for logout */
+    color: #FFFFFF;
+}
+
+/* --- Main Wrapper & Top Navigation --- */
+.main-wrapper {
+    flex-grow: 1;
+    margin-left: 260px;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden; /* Prevent content from overflowing */
+    transition: margin-left var(--transition-speed) ease;
+}
+
+.top-nav {
+    height: 80px;
+    background-color: var(--card-bg-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.page-title {
+    font-size: 32px;
+    font-weight: 700;
+    font-family: var(--font-family);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-info span {
+    font-weight: 600;
+}
+
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: contain;
+    background-color: #FFFFFF;
+    border: 2px solid var(--border-color);
+}
+
+/* --- Main Content Area --- */
+.main-content {
+    flex-grow: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.content-view {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.hamburger {
+    display: none; /* Hidden on desktop */
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--text-color);
+    padding: 0;
+    margin-right: 15px;
+    z-index: 901;
+}
+
+/* --- Generic Card & Form Group --- */
+.card {
+    background-color: var(--card-bg-color);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+}
+
+.card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+.card > p {
+    font-size: 14px;
+    color: var(--subtle-text-color);
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--font-family);
+    background-color: #f9fafb;
+}
+.form-group input[type="file"] {
+    padding: 8px;
+    background-color: transparent;
+    border: 1px dashed var(--border-color);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+}
+
+/* --- Stats Grid & Cards --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background-color: var(--card-bg-color);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--accent-color);
+}
+
+.stats-grid > p {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.stat-card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--subtle-text-color);
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 600;
+    /* margin-bottom is now on the header */
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-refresh {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #eff6ff; /* Light blue background */
+    color: var(--secondary-color); /* Medium blue text */
+    border: 1px solid var(--accent-color); /* Light blue border */
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-family: var(--font-family);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-speed) ease;
+}
+
+.btn-refresh:hover {
+    background-color: #dbeafe; /* Slightly darker blue on hover */
+}
+
+.header-select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg-color);
+    font-family: var(--font-family);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+/* --- Search Bar Styles --- */
+.search-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.search-container .fa-magnifying-glass {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--subtle-text-color);
+}
+
+.search-container input {
+    width: 100%;
+    padding: 12px 15px 12px 45px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--font-family);
+}
+
+/* --- Table Styles --- */
+.table-container {
+    background-color: var(--card-bg-color);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: var(--card-shadow);
+    overflow-x: auto; /* For responsiveness on smaller screens */
+}
+
+.pagination-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    padding-top: 20px;
+    font-size: 14px;
+}
+
+.pagination-container button {
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.pagination-container button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.user-table th {
+    padding: 15px;
+    border-bottom: 2px solid var(--border-color);
+    color: var(--subtle-text-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.user-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+.user-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.user-table tbody tr:hover {
+    background-color: var(--bg-color);
+}
+
+.status {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 12px;
+}
+.status.online {
+    background-color: #dcfce7; /* Green */
+    color: #166534;
+}
+
+.status.offline {
+    background-color: #fee2e2; /* Red */
+    color: #991b1b;
+}
+
+.status.not-enrolled {
+    background-color: #F59E0B; /* Light indigo */
+    color: #fffdfd;
+}
+.status.paid {
+    background-color: #15803d; /* Darker Green */
+    color: #ffffff;
+}
+
+.status.partial {
+    background-color: #fef3c7; /* Amber */
+    color: #92400e;
+}
+
+.status.unpaid {
+    background-color: #dc2626; /* Darker Red */
+    color: #ffffff;
+}
+
+.status.admin {
+    background-color: #eff6ff; /* Light Blue */
+    color: var(--primary-color); /* Dark Blue Text */
+}
+
+.status.student {
+    background-color: #eff6ff; /* Light Blue */
+    color: var(--primary-color); /* Dark Blue Text */
+}
+
+.action-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: var(--font-family);
+    transition: opacity var(--transition-speed) ease;
+}
+
+.action-btn:hover {
+    opacity: 0.8;
+}
+
+.action-btn.view {
+    background-color: #dbeafe; /* Light blue */
+    color: #1e40af; /* Darker blue */
+    border: 1px solid #93c5fd;
+    margin-right: 5px; /* Space between view and edit/add buttons */
+}
+
+.action-btn.view:hover {
+    background-color: #bfdbfe; /* Slightly darker blue on hover */
+}
+
+.action-btn.approve {
+    background-color: #dcfce7; /* Light Green */
+    color: #166534; /* Dark Green */
+    border: 1px solid #86efac;
+}
+
+.action-btn.approve:hover {
+    background-color: #bbf7d0;
+}
+
+/* --- Content View Switching --- */
+.content-view {
+    display: none;
+    animation: fadeInView 0.4s ease-in-out;
+}
+
+.content-view.active {
+    display: block;
+}
+
+@keyframes fadeInView {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Modern Modal Styles --- */
+.modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(17, 24, 39, 0.6); /* Dark overlay */
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-container.show {
+    display: flex; /* Show when active */
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--card-bg-color);
+    padding: 25px 30px; /* Slightly reduced padding */
+    border-radius: 15px;
+    max-width: 550px; /* Default max-width */
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh; /* Limit modal height */
+}
+
+.modal-container.show .modal-content {
+    transform: translateY(0);
+}
+
+.modal-content h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: var(--text-color);
+}
+
+.modal-header-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.modal-header-text p {
+    font-size: 14px;
+    color: var(--subtle-text-color);
+    margin-top: -20px;
+    margin-bottom: 25px;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--subtle-text-color);
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-close-btn:hover {
+    color: var(--text-color);
+}
+
+#add-payment-form {
+    overflow-y: auto; /* Allow the form itself to scroll */
+    padding-right: 15px; /* Add space for the scrollbar */
+    margin-right: -15px; /* Counteract the padding to maintain alignment */
+}
+
+#edit-user-form .form-group,
+#create-user-form .form-group,
+#fee-details-form .form-group,
+#announcement-form .form-group {
+    margin-bottom: 20px;
+}
+
+#fee-details-form {
+    overflow-y: auto; /* Allow the form itself to scroll */
+    padding-right: 15px; /* Add space for the scrollbar */
+    margin-right: -15px; /* Counteract the padding to maintain alignment */
+}
+
+.modal-form-body {
+    overflow-y: auto;
+    padding-right: 15px; /* Add space for the scrollbar */
+    flex-grow: 1;
+}
+
+.modal-section-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#create-user-form .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+#edit-user-form,
+#create-user-form,
+#announcement-form {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow: hidden; /* Important for containing the scrollable child */
+}
+
+#create-user-form .form-grid.student-details {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.payment-form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px; /* Added gap for better spacing */
+    align-items: flex-start; /* Align labels to top */
+}
+
+#create-user-form .full-width {
+    grid-column: 1 / -1;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+    align-items: center;
+}
+
+.form-actions .action-btn.cancel {
+    background-color: #e5e7eb;
+    color: var(--subtle-text-color);
+    border: 1px solid #d1d5db;
+}
+
+#edit-user-form label,
+#create-user-form label {
+    display: block;
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--subtle-text-color);
+}
+
+/* Uppercase specific fields */
+#edit-lastname, #edit-firstname, #edit-middlename, #edit-studentnumber,
+#create-lastname, #create-firstname, #create-middlename, #create-studentnumber {
+    text-transform: uppercase;
+}
+/* Specific label style for fee details form */
+#fee-details-form label {
+    display: block;
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--subtle-text-color);
+}
+
+#edit-user-form input, #edit-user-form select,
+#create-user-form input, #create-user-form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--font-family);
+    background-color: #f9fafb;
+}
+/* Specific input/select/textarea style for fee details form */
+#fee-details-form input, #fee-details-form select, #fee-details-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--font-family);
+    background-color: #f9fafb;
+}
+
+#edit-user-form input:focus, #edit-user-form select:focus, #create-user-form input:focus, 
+#create-user-form select:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+}
+/* Specific focus style for fee details form */
+#fee-details-form input:focus, #fee-details-form select:focus, #fee-details-form textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+}
+
+#edit-user-form input[readonly],
+#fee-details-form input[readonly] { /* Renamed from #add-payment-form */
+    background-color: #f3f4f6;
+    cursor: not-allowed;
+}
+
+/* --- Payment History in Modal --- */
+.payment-history-container {
+    margin-top: 0; /* Adjusted margin as it's now inside modal-section-group */
+}
+
+.payment-history-container h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--subtle-text-color);
+    margin-bottom: 15px;
+}
+
+/* New sub-title style */
+.section-sub-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table-container-modal {
+    max-height: 150px; /* Adjust height */
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+/* --- Form Button Styles (Save/Cancel) --- */
+.btn-save-officers {
+    background-color: #16a34a; /* Green-600 */
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-family);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-speed) ease;
+}
+
+.btn-save-officers:hover {
+    background-color: #15803d; /* Green-700 */
+}
+
+.btn-save-officers.btn-primary {
+    background-color: #F59E0B; /* Orange-500 */
+}
+
+.btn-save-officers.btn-primary:hover {
+    background-color: #D97706; /* Orange-600 */
+}
+
+/* --- Announcement Styles --- */
+.announcements-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.announcement-card {
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    /* padding: 20px; */ /* Padding is now in card-body */
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.announcement-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.announcement-card-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.announcement-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.announcement-card-content {
+    font-size: 14px;
+    color: var(--text-color);
+    line-height: 1.7;
+    flex-grow: 1;
+}
+
+.announcement-card-footer {
+    margin-top: 15px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-color);
+    font-size: 12px;
+    color: var(--subtle-text-color);
+    text-align: right;
+}
+
+#announcement-content {
+    min-height: 300px; /* Make the content box even taller */
+    width: 100%;
+    max-width: 800px;
+}
+
+#announcement-title {
+    width: 100%;
+    max-width: 800px;
+    height: 100px; /* To maintain the fixed size */
+}
+
+.announcement-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.announcement-card-images-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    padding: 20px 20px 0 20px;
+}
+
+.announcement-card-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background-color: var(--bg-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.announcement-card-image:hover {
+    transform: scale(1.03);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.image-preview-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* --- Image Viewer Modal --- */
+#image-viewer-content {
+    max-width: 90vw;
+    max-height: 90vh;
+    padding: 10px;
+    background-color: transparent;
+    box-shadow: none;
+    overflow: hidden; /* To contain the image */
+}
+
+#image-viewer-modal .modal-close-btn {
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    transition: color 0.2s ease;
+    z-index: 2501;
+}
+
+#image-viewer-modal .modal-close-btn:hover {
+    color: #ccc;
+}
+
+#full-image-view {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.image-preview-item {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.image-preview-item img {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border-color); /* Keep border for preview */
+    object-fit: contain;
+    background-color: var(--bg-color);
+}
+
+.file-drop-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    background-color: var(--bg-color);
+    color: var(--subtle-text-color);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.file-drop-area:hover {
+    border-color: var(--primary-color);
+    background-color: #eff6ff; /* Light Blue */
+}
+
+.file-drop-area .fa-cloud-arrow-up {
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.file-drop-area p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.btn-remove-image {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: rgba(0,0,0,0.6);
+    color: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+    z-index: 10;
+}
+
+.btn-remove-image:hover {
+    opacity: 1;
+}
+
+.file-drop-area input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+.btn-save-officers:disabled {
+    background-color: var(--subtle-text-color);
+    cursor: not-allowed;
+}
+
+.announcement-event-details {
+    padding: 10px 20px;
+    background-color: #f9fafb;
+    border-bottom: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-color);
+    margin: 0 -20px 15px -20px;
+}
+
+.announcement-event-details p {
+    margin: 0 0 5px 0;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.announcement-event-details p i {
+    margin-right: 8px;
+    color: var(--primary-color);
+    width: 16px;
+    text-align: center;
+}
+
+
+#edit-user-form .action-btn.delete {
+    background-color: #e5e7eb;
+    color: var(--subtle-text-color);
+    border: 1px solid #d1d5db;
+}
+
+#edit-user-form .action-btn.delete:hover {
+    background-color: #fee2e2; /* Light Red */
+    color: #b91c1c; /* Dark Red */
+}
+
+.input-hint {
+    font-size: 12px;
+    color: var(--subtle-text-color);
+    margin-top: 4px;
+}
+
+/* --- Role Management Card Styles --- */
+#roles-list-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.role-card {
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.role-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.role-card-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.role-card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.role-locked-badge {
+    font-size: 12px;
+    font-weight: 600;
+    background-color: #e5e7eb;
+    color: var(--subtle-text-color);
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.role-description {
+    font-size: 14px;
+    color: var(--subtle-text-color);
+    margin-bottom: 15px;
+    min-height: 20px;
+    flex-grow: 1;
+}
+
+.role-permissions ul {
+    list-style-type: none;
+    padding-left: 0;
+    font-size: 13px;
+    columns: 2;
+    column-gap: 10px;
+}
+
+.permissions-grid ul {
+    list-style-type: none;
+    padding-left: 0;
+    font-size: 13px;
+    columns: 2;
+    column-gap: 10px;
+}
+
+.permissions-grid li::before {
+    content: '✓';
+    color: #16a34a;
+    margin-right: 8px;
+    font-weight: bold;
+}
+
+.role-permissions li::before {
+    content: '✓';
+    color: #16a34a;
+    margin-right: 8px;
+}
+
+/* --- Read-only Dashboard Styles --- */
+.content-banner {
+    background-image: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 12px;
+    margin-bottom: 40px;
+}
+
+.banner-title {
+    font-family: var(--font-family);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--text-color);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.junior-officer-title {
+    font-family: var(--font-family);
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin: 60px 0 30px 0;
+}
+
+.officer-list-container {
+    display: grid;
+    justify-items: center;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 30px;
+    max-width: 3000px;
+    margin: 0 auto 40px auto;
+}
+
+.officer-card {
+    width: 270px; /* Set a fixed width for the card */
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center items horizontally */
+    text-align: center; /* Center text inside */
+    padding: 25px;
+    gap: 20px;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.officer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px -5px rgba(0, 0, 0, 0.1);
+}
+
+.officer-card-photo {
+    width: 220px;   /* Fixed width for the photo container */
+    height: 280px;  /* Fixed height for the photo container */
+    border-radius: 12px;
+    object-fit: cover;
+    border: 3px solid var(--border-color);
+    background-color: var(--bg-color); /* Add a fallback background */
+}
+
+.officer-position {
+    font-weight: 800;
+    color: var(--secondary-color);
+    text-transform: uppercase;
+    font-size: 24px;
+    letter-spacing: 0.5px;
+}
+
+.officer-card-details h3 {
+    font-family: var(--font-family);
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+    color: var(--text-color);
+}
+
+.officer-card-details .officer-course {
+    font-size: 15px;
+    color: var(--subtle-text-color);
+    font-style: italic;
+}
+
+.officer-editor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    .main-wrapper {
+        margin-left: 0;
+    }
+    .sidebar {
+        transform: translateX(-260px);
+    }
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 5px 0 25px rgba(0,0,0,0.2);
+    }
+    .hamburger {
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    .content-area {
+        padding: 20px 15px;
+    }
+    .main-header {
+        padding: 0 20px;
+        margin-bottom: 20px;
+        height: auto;
+        min-height: 60px;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+    .main-header h1 { font-size: 24px; }
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .form-grid,
+    #create-user-form .form-grid,
+    .payment-form-grid {
+        grid-template-columns: 1fr !important; /* Force all form grids to single column */
+        gap: 0;
+    }
+    .user-info span {
+        display: none; /* Hide welcome text on small screens */
+    }
+    .officer-photo-preview {
+        width: 100%;
+        max-width: 250px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+    #announcement-modal .modal-content {
+        padding: 15px;
+    }
+    #announcement-title, #announcement-content {
+        min-width: unset;
+        width: 100%;
+    }
+
+    /* --- Responsive Tables --- */
+    .table-container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        background-color: transparent;
+        overflow-x: visible;
+    }
+
+    .user-table {
+        border: none;
+        box-shadow: none;
+    }
+
+    .user-table thead {
+        display: none; /* Hide table headers on mobile */
+    }
+
+    .user-table tr {
+        margin-bottom: 15px;
+        background-color: var(--card-bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+        padding: 15px;
+    }
+
+    .user-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 5px;
+        border-bottom: 1px dashed var(--border-color);
+    }
+    .table-container {
+        padding: 10px;
+    }
+}
+
+.footer-link:hover {
+    color: var(--secondary-color) !important;
+    text-decoration: underline;
+}
+
+.social-icons a:hover {
+    background-color: var(--secondary-color) !important;
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2);
+}
+
+.social-icons a {
+    transition: all 0.3s ease;
+}
+
+/* --- Officer Management Photo Preview --- */
+.officer-fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.officer-photo-preview {
+    width:  250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    margin-bottom: 10px;
+    display: block; /* Ensure it's a block element */
+    margin-left: auto; /* Center horizontally */
+    margin-right: auto; /* Center horizontally */
+}
+
+/* --- Toggle Switch Styles --- */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: var(--primary-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Style for photos in the new student-side faculty table */
+.faculty-table-photo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+}
+.user-table .faculty-table-photo {
+    width: 5px;
+    height: 5px;
+    min-width: 5px; /* Prevent shrinking on smaller screens */
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+}
+
+/* Persistent member ordering controls. */
+.member-drag-handle { color: var(--secondary-color); cursor: grab; font-size: 18px; padding: 8px; display: inline-flex; touch-action: none; }
+tr.member-dragging { opacity: .45; background-color: #fff7ed; }
+@media (max-width: 768px) {
+    .member-drag-handle { font-size: 22px; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+}
+
+.data-list-card .actions .btn-secondary {
+    background-color: #e5e7eb;
+    color: #4b5563;
+    border: 1px solid #d1d5db;
+}
+.data-list-card .actions .btn-secondary:hover {
+    background-color: #d1d5db;
+}
+
+/* ====== Enhanced Mobile Responsive Styles ====== */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 15px;
+    }
+    .top-nav {
+        padding: 0 15px;
+    }
+    .page-title {
+        font-size: 20px;
+    }
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+    .header-select {
+        flex: 1;
+        min-width: 120px;
+    }
+    .modal-content {
+        max-width: 95vw;
+        width: 95%;
+        padding: 20px 15px;
+        max-height: 85vh;
+    }
+    #roles-list-container {
+        grid-template-columns: 1fr;
+    }
+    .role-permissions ul,
+    .permissions-grid ul {
+        columns: 1;
+    }
+    .officer-editor-grid {
+        grid-template-columns: 1fr;
+    }
+    .announcement-card-images-container {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+    .notification-dropdown {
+        position: fixed;
+        top: 60px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: calc(100vw - 24px);
+        max-width: 420px;
+        max-height: 75vh;
+    }
+    .banner-title {
+        font-size: 28px;
+    }
+    .user-table tr {
+        display: block;
+    }
+    .user-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--subtle-text-color);
+    }
+    .pagination-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .data-list-card {
+        padding: 15px;
+    }
+    .payment-form-grid {
+        display: grid;
+    }
+}
+
+@media (max-width: 576px) {
+    .main-content {
+        padding: 10px;
+    }
+    .content-area {
+        padding: 10px;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .stat-card {
+        padding: 15px;
+    }
+    .page-title {
+        font-size: 16px;
+    }
+    .main-header h1 {
+        font-size: 20px;
+    }
+    .modal-content {
+        padding: 15px 12px;
+    }
+    .modal-content h2 {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+    .form-actions {
+        flex-direction: column;
+    }
+    .form-actions .action-btn,
+    .form-actions .btn-save-officers {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+    .officer-card {
+        width: 100%;
+        max-width: 100%;
+    }
+    .officer-card-photo {
+        width: 100%;
+        max-width: 220px;
+        height: auto;
+        aspect-ratio: 11 / 14;
+    }
+    .officer-position {
+        font-size: 18px;
+    }
+    .banner-title {
+        font-size: 22px;
+    }
+    .content-banner {
+        padding: 20px 10px;
+    }
+    .section-title {
+        font-size: 20px;
+    }
+    .announcement-card-body {
+        padding: 15px;
+    }
+    .announcement-card-images-container {
+        padding: 10px 10px 0 10px;
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+    .top-nav {
+        height: 55px;
+    }
+    .user-avatar {
+        width: 35px;
+        height: 35px;
+    }
+    .user-table td {
+        font-size: 13px;
+        padding: 8px 5px;
+    }
+    .search-container input {
+        padding: 10px 12px 10px 40px;
+        font-size: 13px;
+    }
+    .image-preview-item {
+        width: 75px;
+        height: 75px;
+    }
+    #announcement-content {
+        min-height: 200px;
+    }
+    .officer-fieldset {
+        padding: 10px;
+    }
+}

@@ -1,0 +1,262 @@
+[
+  {
+    "firstname": "Admin",
+    "lastname": "User",
+    "email": "scitechsc@ceu.edu.ph",
+    "passwordHash": "$2b$10$3I49Gx9pUhIbcaYdJVYcveXX91FBxxfuKRJo5N4RVhW1Eu7KkySKy",
+    "role": "admin",
+    "lastSeen": 1785212780825,
+    "studentnumber": "ADM001",
+    "course": "Admin",
+    "yearlevel": "N/A",
+    "payments": []
+  },
+  {
+    "email": "coadmin@ceu.edu.ph",
+    "password": "coadminpassword",
+    "role": "co-admin",
+    "firstname": "Co-Admin",
+    "lastname": "User",
+    "passwordHash": "$2b$10$xxViVGDy6AKtopV/s7o7O.c1Y6Azinw2tTe4N/fkvQXpoXVzCorFO",
+    "lastSeen": null,
+    "studentnumber": "CO-ADM",
+    "course": "Staff",
+    "yearlevel": "N/A",
+    "payments": [],
+    "feeEnrollments": []
+  },
+  {
+    "email": "feemanager@ceu.edu.ph",
+    "password": "feemanagerpassword",
+    "role": "fee-manager",
+    "firstname": "Fee",
+    "lastname": "Manager",
+    "passwordHash": "$2b$10$MhXTQXKU8Q5.msY1DdeQo.61m7g8pAf9.GZqhgHVgxxdbMaBLGg4m",
+    "lastSeen": 1784394222044,
+    "studentnumber": "FEE-MA",
+    "course": "Staff",
+    "yearlevel": "N/A",
+    "payments": [],
+    "feeEnrollments": []
+  },
+  {
+    "email": "announcementmanager@ceu.edu.ph",
+    "password": "announcementpassword",
+    "role": "announcement-manager",
+    "firstname": "Announcement",
+    "lastname": "Manager",
+    "passwordHash": "$2b$10$9w1AXFOVdbe3.KlkC0rpoeSQ1qmUY0AQVXYeV/UrPeQ/hQsTYEvUS",
+    "lastSeen": 1784394259062,
+    "studentnumber": "ANNOUN",
+    "course": "Staff",
+    "yearlevel": "N/A",
+    "payments": [],
+    "feeEnrollments": []
+  },
+  {
+    "firstname": "JOHN",
+    "lastname": "MEDINACELI",
+    "email": "medinaceli2519054@mnl.ceu.edu.ph",
+    "studentnumber": "2025-19054",
+    "course": "BSCS",
+    "yearlevel": "2",
+    "gender": "male",
+    "dob": "2007-08-18",
+    "middlename": "CHRISTOPHER",
+    "section": "A",
+    "passwordHash": "$2b$10$Nzh.AafsRGsSJI2YMjWs.OhZi4o6aJH9QpZPJPQHAtSr1.eeFIdA6",
+    "role": "student",
+    "lastSeen": 1785146964421,
+    "payments": [
+      {
+        "amount": 500,
+        "entryDate": "2026-07-27",
+        "receiptNumber": "000001",
+        "semester": "1st Semester",
+        "academicYear": "2023-2024",
+        "notes": "Jc",
+        "receiptImage": null
+      },
+      {
+        "amount": 500,
+        "entryDate": "2026-07-27",
+        "receiptNumber": "111111",
+        "semester": "2nd Semester",
+        "academicYear": "2023-2024",
+        "notes": "",
+        "receiptImage": null
+      },
+      {
+        "amount": 500,
+        "entryDate": "2026-07-27",
+        "receiptNumber": "sample",
+        "semester": "Summer",
+        "academicYear": "2023-2024",
+        "notes": "",
+        "email": "medinaceli2519054@mnl.ceu.edu.ph",
+        "studentName": "JOHN MEDINACELI"
+      }
+    ],
+    "feeEnrollments": [
+      {
+        "semester": "1st Semester",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      },
+      {
+        "semester": "2nd Semester",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      },
+      {
+        "semester": "Summer",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      }
+    ]
+  },
+  {
+    "firstname": "JAMES HENRY",
+    "lastname": "BACULO",
+    "email": "james@gmail.com",
+    "studentnumber": "2025",
+    "course": "BSCS",
+    "yearlevel": "2",
+    "gender": "male",
+    "dob": "2026-07-01",
+    "middlename": "P",
+    "section": "BSCS",
+    "passwordHash": "$2b$10$u.qKaF8e5HYaqLhasIauz.RTFxUkqCy.ziT3DjABp4vHbHqV1JnEm",
+    "role": "student",
+    "lastSeen": 1785210076540,
+    "payments": [],
+    "feeEnrollments": [
+      {
+        "semester": "1st Semester",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      },
+      {
+        "semester": "2nd Semester",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      },
+      {
+        "semester": "Summer",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      }
+    ]
+  },
+  {
+    "firstname": "TEST",
+    "lastname": "STUDENT",
+    "email": "teststudent2@gmail.com",
+    "studentnumber": "202412345",
+    "course": "BSCS",
+    "yearlevel": "1",
+    "gender": "male",
+    "dob": "2004-01-01",
+    "middlename": null,
+    "section": "A",
+    "passwordHash": "$2a$10$fQx/JRbsqXMOCyl5TtJaIOeFrQ6T1MLGIoMgcvCXMlU99/G..boAy",
+    "role": "student",
+    "lastSeen": null,
+    "payments": [],
+    "feeEnrollments": [
+      {
+        "semester": "1st Semester",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      },
+      {
+        "semester": "2nd Semester",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      },
+      {
+        "semester": "Summer",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      }
+    ]
+  },
+  {
+    "firstname": "JOHN",
+    "lastname": "DOE",
+    "email": "john.doe@example.com",
+    "studentnumber": "202612345",
+    "course": "BSCS",
+    "yearlevel": "2",
+    "gender": "male",
+    "dob": "2026-06-30",
+    "middlename": "M",
+    "section": "A",
+    "passwordHash": "$2a$10$TOW1/OO0281SqE7KwUR3Vu8ZdWy99b3Nco8.4wKvYE.LXqtmOxd6.",
+    "role": "student",
+    "lastSeen": 1785212355855,
+    "payments": [],
+    "feeEnrollments": [
+      {
+        "semester": "1st Semester",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      },
+      {
+        "semester": "2nd Semester",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      },
+      {
+        "semester": "Summer",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      }
+    ]
+  },
+  {
+    "firstname": "ZEAN",
+    "lastname": "MARCIAL",
+    "email": "zeanmarcial2@gmail.com",
+    "studentnumber": "2026-04171",
+    "course": "BSCS",
+    "yearlevel": "1",
+    "gender": "male",
+    "dob": "2008-08-28",
+    "middlename": null,
+    "section": "BSCS1A/BSIT1A",
+    "passwordHash": "$2a$10$zAiO5rlmXhZ97PnmwM6uYuh8MlugPhimTnb.8folS7mTdYtE/0jTq",
+    "role": "student",
+    "lastSeen": 1785212496722,
+    "payments": [
+      {
+        "amount": 500,
+        "entryDate": "2026-07-28",
+        "receiptNumber": "84987093",
+        "semester": "2nd Semester",
+        "academicYear": "2023-2024",
+        "notes": "this is a test",
+        "receiptImage": "",
+        "email": "zeanmarcial2@gmail.com",
+        "studentName": "ZEAN MARCIAL"
+      }
+    ],
+    "feeEnrollments": [
+      {
+        "semester": "1st Semester",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      },
+      {
+        "semester": "2nd Semester",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      },
+      {
+        "semester": "Summer",
+        "academicYear": "2023-2024",
+        "enrolled": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - School of Science and Technology Portal</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Reusing the main stylesheet for a consistent look -->
+    <link rel="stylesheet" href="design.css">
+</head>
+<body>
+
+    <!-- Main container for the entire page -->
+    <main class="main-container">
+
+        <!-- The primary registration card -->
+        <div class="login-card">
+            
+            <!-- Card Header: Logo and Welcome Text -->
+            <header class="card-header">
+                <!-- School Logo -->
+                <div class="logos-wrapper">
+                    <div class="logo-container">
+                        <img src="CEU LOGO.png" alt="CEU Logo" class="logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="SCITECH LOGO.png" alt="School of Science and Technology Logo" class="logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="STUDENT COUNCIL LOGO.png" alt="Student Council Logo" class="logo">
+                    </div>
+                </div>
+                <h1>Create an Account</h1>
+                <p class="subtitle">Join the SciTech Portal to access your student resources.</p>
+            </header>
+
+            <!-- Registration Form -->
+            <form class="login-form">
+                
+                <!-- Name Inputs -->
+                <div class="name-group">
+                    <div class="input-group half-width">
+                        <input type="text" id="firstname" name="firstname" placeholder="First Name" required>
+                    </div>
+                    <div class="input-group half-width">
+                        <input type="text" id="lastname" name="lastname" placeholder="Last Name" required>
+                    </div>
+                </div>
+                <div class="name-group">
+                    <div class="input-group half-width">
+                        <input type="text" id="middlename" name="middlename" placeholder="Middle Name (Optional)">
+                    </div>
+                    <div class="input-group half-width">
+                        <input type="text" id="studentnumber" name="studentnumber" placeholder="Student Number" required>
+                    </div>
+                </div>
+
+                <!-- Course/Program Selection -->
+                <div class="input-group">
+                    <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+                    <select id="course" name="course" required>
+                        <option value="" disabled selected>Select Course/Program</option>
+                        <option value="bscs">BS in Computer Science</option>
+                        <option value="bsit">BS in Information Technology</option>
+                        <option value="bspsy">BS in Psychology</option>
+                        <option value="bspsy_w_educ">BS in Psychology w/ Education</option>
+                        <option value="bsbio">BS in Biology</option>
+                        <option value="bsbio_m">BS in Biology - Microbiology</option>
+                        <option value="bscos_sci">BS in Cosmetic Science</option>
+                    </select>
+                </div>
+
+                <!-- Year Level Selection -->
+                <div class="name-group">
+                    <div class="input-group half-width">
+                        <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11V3H8v6H2v12h20V11h-6zm-6-6h4v14h-4V5zm-6 6h4v8H4v-8zm16 8h-4v-8h4v8z"/></svg>
+                        <select id="yearlevel" name="yearlevel" required>
+                            <option value="" disabled selected>Select Year Level</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                    <div class="input-group half-width">
+                        <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        <input type="text" id="section" name="section" placeholder="Section" required>
+                    </div>
+                </div>
+
+                <!-- Gender Selection -->
+                <div class="input-group">
+                    <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    <select id="gender" name="gender" required>
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                        <option value="prefer_not_to_say">Prefer not to say</option>
+                    </select>
+                </div>
+
+                <!-- Date of Birth Input -->
+                <div class="input-group">
+                    <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+                    <input type="date" id="dob" name="dob" required>
+                    <label for="dob" class="dob-label">Date of Birth</label>
+                </div>
+
+                <!-- Email Input -->
+                <div class="input-group">
+                    <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <input type="email" id="email" name="email" placeholder="Email Address" required>
+                </div>
+
+                <!-- Password Input -->
+                <div class="input-group">
+                    <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                    <input type="password" id="password" name="password" placeholder="Password" required minlength="8" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Password must contain at least one number, one uppercase and lowercase letter, and be at least 8 or more characters long.">
+                    <svg class="input-icon-right toggle-password" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                    </svg>
+                </div>
+
+                <!-- Confirm Password Input -->
+                <div class="input-group">
+                    <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/></svg>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required>
+                    <svg class="input-icon-right toggle-password" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                    </svg>
+                </div>
+                <span id="password-match-error" class="error-message"></span>
+ 
+                <!-- Register Button -->
+                <button type="submit" class="btn btn-login">Register</button>
+
+            </form>
+
+            <!-- Login Link -->
+            <div class="login-link-wrapper">
+                <p class="register-link">Already have an account? <a href="index.html">Login here</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- Password Visibility Toggle ---
+        const togglePasswordIcons = document.querySelectorAll('.toggle-password');
+
+        togglePasswordIcons.forEach(icon => {
+            icon.addEventListener('click', function () {
+                // Find the input field within the same input-group
+                const input = this.closest('.input-group').querySelector('input[type="password"], input[type="text"]');
+                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', type);
+            });
+        });
+
+        // --- Auto-capitalize specific fields on input ---
+        const fieldsToCapitalize = ['firstname', 'lastname', 'middlename', 'studentnumber', 'section'];
+
+        fieldsToCapitalize.forEach(id => {
+            const inputField = document.getElementById(id);
+            if (inputField) {
+                inputField.addEventListener('input', function() {
+                    // Preserve cursor position while converting to uppercase
+                    const start = this.selectionStart;
+                    const end = this.selectionEnd;
+                    this.value = this.value.toUpperCase();
+                    this.setSelectionRange(start, end);
+                });
+            }
+        });
+
+        // --- Confirm Password Validation ---
+        const form = document.querySelector('.login-form');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirm_password');
+        const passwordMatchError = document.getElementById('password-match-error');
+
+        function validatePasswordMatch() {
+            if (password.value !== confirmPassword.value) {
+                passwordMatchError.textContent = "Passwords do not match.";
+                confirmPassword.style.borderColor = '#ef4444'; // Red border
+                return false;
+            } else {
+                passwordMatchError.textContent = ""; // Clear error
+                confirmPassword.style.borderColor = ''; // Reset border
+                return true;
+            }
+        }
+
+        // Real-time validation as user types
+        password.addEventListener('input', validatePasswordMatch);
+        confirmPassword.addEventListener('input', validatePasswordMatch);
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault(); // Prevent default form submission
+
+            if (!validatePasswordMatch()) {
+                confirmPassword.focus();
+                return;
+            }
+
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            // --- Convert fields to uppercase as requested ---
+            if (data.firstname) data.firstname = data.firstname.toUpperCase();
+            if (data.lastname) data.lastname = data.lastname.toUpperCase();
+            if (data.middlename) data.middlename = data.middlename.toUpperCase();
+            if (data.studentnumber) data.studentnumber = data.studentnumber.toUpperCase();
+            if (data.section) data.section = data.section.toUpperCase();
+            // Convert email to lowercase for consistency
+            if (data.email) data.email = data.email.toLowerCase();
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert(result.message); // "Registration successful!"
+                    window.location.href = 'index.html'; // Redirect to login page
+                } else {
+                    alert('Error: ' + result.message); // e.g., "User with this email already exists."
+                }
+            } catch (error) {
+                alert('An error occurred. Please try again.');
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+User data loaded from users.json
+Error loading faculty data: ReferenceError: Cannot access 'FACULTY_FILE' before initialization
+    at loadFacultyData (/Users/jameshenrybaculo/iCloud Drive (Archive) - 1/Documents/2nd Year 1st Sem/Documents - James’s MacBook Air/SCITECH COUNCIL FEE/server.js:225:27)
+    at Object.<anonymous> (/Users/jameshenrybaculo/iCloud Drive (Archive) - 1/Documents/2nd Year 1st Sem/Documents - James’s MacBook Air/SCITECH COUNCIL FEE/server.js:153:1)
+    at Module._compile (node:internal/modules/cjs/loader:1944:14)
+    at Object..js (node:internal/modules/cjs/loader:2084:10)
+    at Module.load (node:internal/modules/cjs/loader:1666:32)
+    at Module._load (node:internal/modules/cjs/loader:1447:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:260:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+Error loading council data: ReferenceError: Cannot access 'COUNCIL_FILE' before initialization
+    at loadCouncilData (/Users/jameshenrybaculo/iCloud Drive (Archive) - 1/Documents/2nd Year 1st Sem/Documents - James’s MacBook Air/SCITECH COUNCIL FEE/server.js:259:27)
+    at Object.<anonymous> (/Users/jameshenrybaculo/iCloud Drive (Archive) - 1/Documents/2nd Year 1st Sem/Documents - James’s MacBook Air/SCITECH COUNCIL FEE/server.js:154:1)
+    at Module._compile (node:internal/modules/cjs/loader:1944:14)
+    at Object..js (node:internal/modules/cjs/loader:2084:10)
+    at Module.load (node:internal/modules/cjs/loader:1666:32)
+    at Module._load (node:internal/modules/cjs/loader:1447:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:260:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+✅ Server is running!
+   Please open your browser and go to http://localhost:3002
+User 'teststudent@gmail.com' logged in. lastSeen updated.
+User 'teststudent@gmail.com' logged in. lastSeen updated.
+User data saved to users.json
+Recorded payment of 50 for teststudent@gmail.com. Receipt image: /uploads/1785097994242-SCITECH LOGO.png
+User 'scitechsc@ceu.edu.ph' logged in. lastSeen updated.
+User 'james@gmail.com' logged in. lastSeen updated.
+User 'james@gmail.com' logged out. lastSeen set to null.
+User 'scitechsc@ceu.edu.ph' logged in. lastSeen updated.
+User 'scitechsc@ceu.edu.ph' logged out. lastSeen set to null.
+User 'james@gmail.com' logged in. lastSeen updated.
+User 'james@gmail.com' logged in. lastSeen updated.

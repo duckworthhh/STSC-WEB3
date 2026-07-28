@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - School of Science and Technology Portal</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="design.css">
+
+    <!-- Inline styles for login animation -->
+    <style>
+        /* Animation for successful login */
+        .login-card.logged-in {
+            /* A more dynamic "fly away" animation */
+            animation: flyUpAndFade 1.2s forwards cubic-bezier(0.6, -0.28, 0.735, 0.045);
+        }
+
+        .btn-login.success {
+            background-color: #28a745; /* A nice green color */
+            background-image: none; /* Remove gradient on success */
+            cursor: default;
+        }
+
+        @keyframes flyUpAndFade {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-100px);
+                visibility: hidden;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main container for the entire page -->
+    <main class="main-container">
+
+        <!-- The primary login card -->
+        <div class="login-card">
+            
+            <!-- Card Header: Logo and Welcome Text -->
+            <header class="card-header">
+                <!-- School Logo -->
+                <div class="logos-wrapper">
+                    <div class="logo-container">
+                        <img src="CEU LOGO.png" alt="CEU Logo" class="logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="SCITECH LOGO.png" alt="School of Science and Technology Logo" class="logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="STUDENT COUNCIL LOGO.png" alt="Student Council Logo" class="logo">
+                    </div>
+                </div>
+                <h1>Welcome to<br><span>School of Science and Technology Portal</span></h1>
+                <p class="subtitle">Student Council Fee Management System.</p>
+                <p class="register-link">Don't have an account? <a href="register.html">Register here</a></p>
+            </header>
+
+            <!-- Login Form -->
+            <form class="login-form">
+                
+                <!-- Email Input -->
+                <div class="input-group">
+                    <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <input type="email" id="email" name="email" placeholder="Email Address" required>
+                </div>
+
+                <!-- Password Input -->
+                <div class="input-group">
+                    <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                    <input type="password" id="password" name="password" placeholder="Password" required>
+                    <svg class="input-icon-right toggle-password" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                    </svg>
+                </div>
+
+                <!-- Form Options: Remember Me & Forgot Password -->
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">Remember Me</label>
+                    </div>
+                </div>
+
+                <!-- Login Error Message -->
+                <span id="login-error" class="error-message"></span>
+
+                <!-- Login Button -->
+                <button type="submit" class="btn btn-login">Login</button>
+
+            </form>
+
+        </div>
+
+        <!-- Page Footer -->
+        <footer class="page-footer">
+            <p class="footer-contact-heading">Contact Us</p>
+            <div class="footer-links footer-contact-email">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=scitechsc@ceu.edu.ph" target="_blank" rel="noopener noreferrer">scitechsc@ceu.edu.ph</a>
+            </div>
+            <div class="footer-links">
+                <a href="#">Terms of Service</a>
+                <span>&bull;</span>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <p class="copyright">&copy; 2026 School of Science and Technology. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+    <!-- Bottom vector illustration -->
+    <div class="footer-illustration"></div> 
+
+    <script>
+        // --- Password Visibility Toggle ---
+        const togglePasswordIcons = document.querySelectorAll('.toggle-password');
+
+        togglePasswordIcons.forEach(icon => {
+            icon.addEventListener('click', function () {
+                // Find the input field within the same input-group
+                const input = this.closest('.input-group').querySelector('input[type="password"], input[type="text"]');
+                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', type);
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            sessionStorage.clear();
+        });
+
+        const loginForm = document.querySelector('.login-form');
+
+        loginForm.addEventListener('submit', async function(e) {
+            // Prevent the default form submission
+            e.preventDefault();
+
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const loginError = document.getElementById('login-error');
+            loginError.textContent = ''; // Clear previous errors
+            emailInput.classList.remove('input-error');
+            passwordInput.classList.remove('input-error');
+
+            const data = { email: emailInput.value, password: passwordInput.value };
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Store the user's name in session storage to use on the dashboard
+                    sessionStorage.setItem('userFirstName', result.firstname);
+                    sessionStorage.setItem('userEmail', result.email);
+                    sessionStorage.setItem('userRole', result.role);
+                    sessionStorage.setItem('userPermissions', JSON.stringify(result.permissions));
+
+                    // --- LOGIN SUCCESS ANIMATION ---
+                    const loginButton = loginForm.querySelector('.btn-login');
+                    const loginCard = document.querySelector('.login-card');
+
+                    // 1. Change button to success state
+                    loginButton.textContent = 'Success ✓';
+                    loginButton.classList.add('success');
+                    loginButton.style.backgroundImage = 'none'; // Ensure gradient is removed
+                    loginButton.disabled = true; // Prevent further clicks
+
+                    // 2. Trigger fade-out animation on the card
+                    loginCard.classList.add('logged-in');
+
+                    // 3. Wait for animation to play, then redirect
+                    setTimeout(() => {
+                        // Teachers use the read-only portal, where fee controls are hidden.
+                        if (result.role !== 'student' && result.role !== 'teacher') {
+                            window.location.href = 'admin_dashboard.html';
+                        } else {
+                            window.location.href = 'dashboard.html';
+                        }
+                    }, 1200); // 1.2 seconds delay
+                } else {
+                    loginError.textContent = result.message;
+                    emailInput.classList.add('input-error');
+                    passwordInput.classList.add('input-error');
+                }
+            } catch (error) {
+                loginError.textContent = 'Could not connect to the server.';
+            }
+        });
+    </script>
+
+</body>
+</html>

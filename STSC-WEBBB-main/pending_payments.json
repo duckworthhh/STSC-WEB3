@@ -1,0 +1,22 @@
+[
+  {
+    "amount": 500,
+    "entryDate": "2026-07-27",
+    "receiptNumber": "111111111",
+    "semester": "Summer",
+    "academicYear": "2023-2024",
+    "notes": "",
+    "email": "medinaceli2519054@mnl.ceu.edu.ph",
+    "studentName": "JOHN MEDINACELI"
+  },
+  {
+    "amount": 500,
+    "entryDate": "2026-07-27",
+    "receiptNumber": "000009",
+    "semester": "Summer",
+    "academicYear": "2023-2024",
+    "notes": "",
+    "email": "medinaceli2519054@mnl.ceu.edu.ph",
+    "studentName": "JOHN MEDINACELI"
+  }
+]
